@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR Chicken Center - Nandyala</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff8f0}
+.header{background:#ff6b00;color:#fff;text-align:center;padding:20px}
+.header h1{font-size:28px}
+.header p{margin:3px}
+.clockBox{background:#fff;color:#333;display:inline-block;padding:8px 15px;border-radius:20px;margin-top:10px;font-weight:bold}
+.box{padding:15px}
+.card{background:#fff;border-radius:15px;padding:15px;box-shadow:0 2px 10px #0001;margin-bottom:15px}
+.card h2{color:#d32f2f;margin-bottom:10px}
+.storyCard{background:#fff3cd;border:2px solid #ff6b00}
+.storyCard p{font-size:17px;font-weight:bold;line-height:1.5}
+.rate-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #ddd;font-weight:bold;font-size:17px;cursor:pointer}
+.rate-row span:last-child{color:green}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery img{width:100%;height:150px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid #ffe0b2}
+.btn{display:block;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:50px;font-weight:bold;text-decoration:none;margin:15px;font-size:18px}
+.callbtn{display:block;background:#ff6b00;color:#fff;text-align:center;padding:15px;border-radius:50px;font-weight:bold;text-decoration:none;margin:15px;font-size:18px}
+.msgbtn{display:block;background:#0084ff;color:#fff;text-align:center;padding:15px;border-radius:50px;font-weight:bold;text-decoration:none;margin:15px;font-size:18px}
+.hint{font-size:12px;color:#888;text-align:center;margin-top:5px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:14px}
+.cal div{padding:8px;border-radius:8px}
+.calHead{font-weight:bold;color:#ff6b00}
+.today{background:#ff6b00!important;color:#fff!important;font-weight:bold}
+#adminPanel{display:none;background:#fff;padding:15px;margin:15px;border-radius:15px;border:2px solid #ff6b00}
+input,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+.smallBtn{background:#eee;border:none;padding:8px 12px;border-radius:8px;margin:5px 0;font-weight:bold}
+.saveBtn{background:#ff6b00;color:#fff;padding:13px;border:none;border-radius:10px;width:100%;font-weight:bold;margin-top:10px}
+.flex{display:flex;gap:5px}
+.flex input{flex:1}
+</style>
+</head>
+<body>
+<div class="header"><h1 id="secretTitle">🍗 MR Chicken Center</h1><p>Fresh Chicken Daily | Nandyala, Andhra Pradesh</p><p>⭐ 4.9 | Open 6 AM - 10 PM</p><p>📞 9100245130</p><div class="clockBox"><span id="liveClock">--:--:--</span> | <span id="liveDate"></span></div></div>
+<div class="box">
+<div class="card storyCard"><h2>📢 MR Chicken Center - Today's Story</h2><p id="storyText"></p></div>
+<div class="card"><h2>📅 Calendar - <span id="calMonth"></span></h2><div class="cal" id="calendar"></div><p class="hint">Ee roju date orange colour lo untundi 👆</p></div>
+<div class="card"><h2>📋 Today's Rate - <span id="date"></span></h2><div id="ratesList"></div><p class="hint">Rate meedha nokkithe direct Order avthundi 👆</p></div>
+<div class="card"><h2>📸 Photos (<span id="count">0</span>)</h2><div class="gallery" id="gallery"></div><p class="hint">Photo meedha nokkithe direct Order avthundi 👆</p></div>
+<a class="btn" id="waBtn" href="#">💬 WhatsApp Order Cheyyandi</a>
+<a class="msgbtn" id="msgBtn" href="#">💬 MR Chicken Center - Message Pampandi</a>
+<a class="callbtn" href="tel:9100245130">📞 Call Cheyyandi</a>
+<div id="adminPanel">
+<h3>Admin - Anni Marchu</h3>
+<h4 style="margin-top:15px">📞 WhatsApp Number</h4><input id="waNumber" value="9100245130">
+<h4 style="margin-top:15px">📢 Daily Story / Offer</h4><textarea id="storyInput" rows="3" placeholder="Ee roju Special Offer rayi Bro..."></textarea>
+<h4 style="margin-top:15px">💰 Rates List</h4><div id="editRates"></div><button class="smallBtn" onclick="addRate()">+ Add Kotha Rate</button>
+<h4 style="margin-top:15px">📸 Photos List</h4><div id="editPhotos"></div><button class="smallBtn" onclick="addPhoto()">+ Add Kotha Photo</button>
+<p style="font-size:12px;color:#888">Photo Link: ImgBB lo upload chesi Direct Link paste cheyi.</p>
+<button class="saveBtn" onclick="saveAll()">✅ SAVE - Anni Update Cheyyi</button>
+<button class="saveBtn" style="background:#777" onclick="document.getElementById('adminPanel').style.display='none'">Close</button>
+</div>
+</div>
+<script>
+let defaultData={whatsapp:"9100245130",story:"Ee roju Fresh Chicken Vachindhi Bro! Udayam 6 Gantala nunde Fresh Ga Dorukuthundi. Roju Offer Kosam Ikkada Chudu! 🍗🔥",rates:[{name:"Skinless Chicken (1 KG)",price:200},{name:"With Skin Chicken (1 KG)",price:200},{name:"Liver Pakoda (1 KG)",price:320},{name:"Fish Pakoda (1 Plate)",price:50},{name:"Fried Chicken (1 KG)",price:300},{name:"Chicken Biryani (1 Plate)",price:150}],photos:["https://i.ibb.co/JjQbJ4JL/IMG-20261127-205222.jpg","https://i.ibb.co/C355wSkY/IMG-20261130-090254.jpg","https://i.ibb.co/MyNLx7FZ/IMG-20261127-204205.jpg","https://i.ibb.co/b5r9hFGN/IMG-20261130-092806.jpg","https://i.ibb.co/W4qRzzQM/IMG-20261130-103138.jpg"]};
+let data=JSON.parse(localStorage.getItem('mrchicken_v5'))||defaultData;
+if(!data.story) data.story=defaultData.story;
+if(!data.whatsapp) data.whatsapp="9100245130";
+function getWa(){let wa=data.whatsapp.replace(/\D/g,''); if(wa.length==10) wa='91'+wa; return wa;}
+function orderItem(n){let wa=getWa(); window.open(`https://wa.me/${wa}?text=${encodeURIComponent("Hi MR Chicken Center! Naku "+n+" Order Kavali")}`,'_blank');}
+function updateClock(){let now=new Date(); document.getElementById('liveClock').innerText=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); document.getElementById('liveDate').innerText=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function buildCalendar(){let now=new Date(); let y=now.getFullYear(), m=now.getMonth(); document.getElementById('calMonth').innerText=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'}); let first=new Date(y,m,1).getDay(); let days=new Date(y,m+1,0).getDate(); let heads=['Su','Mo','Tu','We','Th','Fr','Sa']; let html=heads.map(h=>`<div class="calHead">${h}</div>`).join(''); for(let i=0;i<first;i++) html+='<div></div>'; for(let d=1;d<=days;d++){ html+=`<div class="${d===now.getDate()?'today':''}">${d}</div>`;} document.getElementById('calendar').innerHTML=html;}
+function render(){document.getElementById('date').innerText=new Date().toLocaleDateString('en-IN'); document.getElementById('storyText').innerText=data.story; document.getElementById('ratesList').innerHTML=data.rates.map(r=>`<div class="rate-row" onclick="orderItem('${r.name.replace(/'/g,"")}')"><span>${r.name}</span><span>₹ ${r.price} ➡️ Order</span></div>`).join(''); document.getElementById('gallery').innerHTML=data.photos.map((p,i)=>`<img src="${p}" onclick="orderItem('Photo lo unna Item - ${i+1}')" onerror="this.style.display='none'">`).join(''); document.getElementById('count').innerText=data.photos.length; let wa=getWa(); document.getElementById('waBtn').href=`https://wa.me/${wa}?text=${encodeURIComponent("Hi MR Chicken Center! Naku Order Kavali")}`; document.getElementById('msgBtn').href=`https://wa.me/${wa}?text=${encodeURIComponent("Hi MR Chicken Center! Naku Meeku Message Pampali")}`; buildCalendar();}
+function renderAdmin(){document.getElementById('waNumber').value=data.whatsapp; document.getElementById('storyInput').value=data.story; document.getElementById('editRates').innerHTML=data.rates.map((r,i)=>`<div class="flex"><input id="rn${i}" value="${r.name}"><input id="rp${i}" type="number" value="${r.price}"><button class="smallBtn" onclick="delRate(${i})">❌</button></div>`).join(''); document.getElementById('editPhotos').innerHTML=data.photos.map((p,i)=>`<div class="flex"><input id="ph${i}" value="${p}"><button class="smallBtn" onclick="delPhoto(${i})">❌</button></div>`).join('');}
+function addRate(){data.rates.push({name:"Kotha Item",price:0}); renderAdmin();}
+function delRate(i){data.rates.splice(i,1); renderAdmin();}
+function addPhoto(){data.photos.push("https://i.ibb.co/JjQbJ4JL/IMG-20261127-205222.jpg"); renderAdmin(); alert("Kotha Photo Box Vachindhi!");}
+function delPhoto(i){data.photos.splice(i,1); renderAdmin();}
+function openAdmin(){let p=prompt("Password Enter Cheyyi:"); if(p=="1188991"){renderAdmin(); document.getElementById('adminPanel').style.display='block';} else alert("Wrong Password!");}
+function saveAll(){let nr=[]; for(let i=0;i<data.rates.length;i++){nr.push({name:document.getElementById('rn'+i).value,price:document.getElementById('rp'+i).value});} let np=[]; for(let i=0;i<data.photos.length;i++){let v=document.getElementById('ph'+i).value; if(v) np.push(v);} data={whatsapp:document.getElementById('waNumber').value.replace(/\D/g,''),story:document.getElementById('storyInput').value,rates:nr,photos:np}; localStorage.setItem('mrchicken_v5',JSON.stringify(data)); render(); alert("Saved Bro!");}
+let taps=0; document.getElementById('secretTitle').addEventListener('click',()=>{taps++; if(taps>=5){taps=0; openAdmin();} setTimeout(()=>taps=0,2000);});
+if(window.location.hash==='#admin'){setTimeout(openAdmin,500);}
+setInterval(updateClock,1000); updateClock(); render();
+</script>
+</body>
+</html>
