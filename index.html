@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -6,76 +7,65 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#fff8f0}
-.header{background:#ff6b00;color:#fff;text-align:center;padding:20px}
+.header{background:#ff6b00;color:#fff;text-align:center;padding:15px}
 .header h1{font-size:28px}
-.header p{margin:3px}
-.clockBox{background:#fff;color:#333;display:inline-block;padding:8px 15px;border-radius:20px;margin-top:10px;font-weight:bold}
+.poster{width:100%;height:200px;object-fit:cover;display:block}
+.offer{background:#fff3cd;color:#856404;text-align:center;padding:10px;font-weight:bold;font-size:16px}
 .box{padding:15px}
 .card{background:#fff;border-radius:15px;padding:15px;box-shadow:0 2px 10px #0001;margin-bottom:15px}
 .card h2{color:#d32f2f;margin-bottom:10px}
-.storyCard{background:#fff3cd;border:2px solid #ff6b00}
-.storyCard p{font-size:17px;font-weight:bold;line-height:1.5}
 .rate-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #ddd;font-weight:bold;font-size:17px;cursor:pointer}
 .rate-row span:last-child{color:green}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gallery img{width:100%;height:150px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid #ffe0b2}
+.gallery-item{position:relative}
+.gallery img{width:100%;height:150px;object-fit:cover;border-radius:10px;border:2px solid #ffe0b2;display:block}
+.gallery-label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.65);color:#fff;font-size:13px;font-weight:bold;text-align:center;padding:6px;border-radius:0 0 10px 10px}
 .btn{display:block;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:50px;font-weight:bold;text-decoration:none;margin:15px;font-size:18px}
 .callbtn{display:block;background:#ff6b00;color:#fff;text-align:center;padding:15px;border-radius:50px;font-weight:bold;text-decoration:none;margin:15px;font-size:18px}
-.msgbtn{display:block;background:#0084ff;color:#fff;text-align:center;padding:15px;border-radius:50px;font-weight:bold;text-decoration:none;margin:15px;font-size:18px}
-.hint{font-size:12px;color:#888;text-align:center;margin-top:5px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:14px}
-.cal div{padding:8px;border-radius:8px}
-.calHead{font-weight:bold;color:#ff6b00}
-.today{background:#ff6b00!important;color:#fff!important;font-weight:bold}
+.mapbtn{display:block;background:#4285F4;color:#fff;text-align:center;padding:15px;border-radius:50px;font-weight:bold;text-decoration:none;margin:15px;font-size:18px}
 #adminPanel{display:none;background:#fff;padding:15px;margin:15px;border-radius:15px;border:2px solid #ff6b00}
-input,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
 .smallBtn{background:#eee;border:none;padding:8px 12px;border-radius:8px;margin:5px 0;font-weight:bold}
 .saveBtn{background:#ff6b00;color:#fff;padding:13px;border:none;border-radius:10px;width:100%;font-weight:bold;margin-top:10px}
-.flex{display:flex;gap:5px}
-.flex input{flex:1}
+.flex{display:flex;gap:5px}.flex input{flex:1}
 </style>
 </head>
 <body>
-<div class="header"><h1 id="secretTitle">🍗 MR Chicken Center</h1><p>Fresh Chicken Daily | Nandyala, Andhra Pradesh</p><p>⭐ 4.9 | Open 6 AM - 10 PM</p><p>📞 9100245130</p><div class="clockBox"><span id="liveClock">--:--:--</span> | <span id="liveDate"></span></div></div>
+<div class="header"><h1 id="secretTitle">🍗 MR Chicken Center</h1><p>Fresh Chicken Daily | Nandyala, Andhra Pradesh</p><p>⭐ 4.9 | Open 6 AM - 10 PM</p><p id="headPhone">📞 9100245130</p></div>
+<img id="posterImg" class="poster" src="https://i.ibb.co/JjQbJ4JL/IMG-20261127-205222.jpg">
+<div class="offer" id="offerText">🔥 Today Offer: 1 KG Ki 100gm Free!</div>
 <div class="box">
-<div class="card storyCard"><h2>📢 MR Chicken Center - Today's Story</h2><p id="storyText"></p></div>
-<div class="card"><h2>📅 Calendar - <span id="calMonth"></span></h2><div class="cal" id="calendar"></div><p class="hint">Ee roju date orange colour lo untundi 👆</p></div>
-<div class="card"><h2>📋 Today's Rate - <span id="date"></span></h2><div id="ratesList"></div><p class="hint">Rate meedha nokkithe direct Order avthundi 👆</p></div>
-<div class="card"><h2>📸 Photos (<span id="count">0</span>)</h2><div class="gallery" id="gallery"></div><p class="hint">Photo meedha nokkithe direct Order avthundi 👆</p></div>
+<div class="card"><h2>📋 Today's Rate - <span id="date"></span></h2><div id="ratesList"></div><p style="font-size:12px;color:#888;text-align:center">Rate meedha nokkithe direct Order avthundi 👆</p></div>
+<div class="card"><h2>📸 Photos (<span id="count">0</span>)</h2><div class="gallery" id="gallery"></div><p style="font-size:12px;color:#888;text-align:center">Photo meedha nokkithe aa Item Order avthundi 👆</p></div>
 <a class="btn" id="waBtn" href="#">💬 WhatsApp Order Cheyyandi</a>
-<a class="msgbtn" id="msgBtn" href="#">💬 MR Chicken Center - Message Pampandi</a>
-<a class="callbtn" href="tel:9100245130">📞 Call Cheyyandi</a>
+<a class="callbtn" id="callBtn" href="#">📞 Call Cheyyandi</a>
+<a class="mapbtn" id="mapBtn" href="#" target="_blank">📍 Location - Directions</a>
 <div id="adminPanel">
-<h3>Admin - Anni Marchu</h3>
-<h4 style="margin-top:15px">📞 WhatsApp Number</h4><input id="waNumber" value="9100245130">
-<h4 style="margin-top:15px">📢 Daily Story / Offer</h4><textarea id="storyInput" rows="3" placeholder="Ee roju Special Offer rayi Bro..."></textarea>
-<h4 style="margin-top:15px">💰 Rates List</h4><div id="editRates"></div><button class="smallBtn" onclick="addRate()">+ Add Kotha Rate</button>
-<h4 style="margin-top:15px">📸 Photos List</h4><div id="editPhotos"></div><button class="smallBtn" onclick="addPhoto()">+ Add Kotha Photo</button>
-<p style="font-size:12px;color:#888">Photo Link: ImgBB lo upload chesi Direct Link paste cheyi.</p>
-<button class="saveBtn" onclick="saveAll()">✅ SAVE - Anni Update Cheyyi</button>
+<h3>Admin Panel</h3>
+<h4>🖼️ Headline Poster Link</h4><input id="posterInput">
+<h4>🔥 Offer Text</h4><input id="offerInput">
+<h4>📞 WhatsApp Number</h4><input id="waNumber">
+<h4>📍 Location Google Maps Link</h4><input id="locInput" placeholder="https://maps.app.goo.gl/...">
+<h4>💰 Rates List</h4><div id="editRates"></div><button class="smallBtn" onclick="addRate()">+ Add Kotha Rate</button>
+<h4>📸 Photos + Item Peru</h4><div id="editPhotos"></div><button class="smallBtn" onclick="addPhoto()">+ Add Kotha Photo</button>
+<p style="font-size:12px;color:#888">Photo kindha Item Peru rasthe, customer aa photo nokkithe aa item order vasthadhi.</p>
+<button class="saveBtn" onclick="saveAll()">✅ SAVE - Preview Chudu</button>
+<button class="saveBtn" style="background:#25D366" onclick="downloadFile()">📥 Download New File - Vercel lo Upload Cheyyi</button>
 <button class="saveBtn" style="background:#777" onclick="document.getElementById('adminPanel').style.display='none'">Close</button>
 </div>
 </div>
 <script>
-let defaultData={whatsapp:"9100245130",story:"Ee roju Fresh Chicken Vachindhi Bro! Udayam 6 Gantala nunde Fresh Ga Dorukuthundi. Roju Offer Kosam Ikkada Chudu! 🍗🔥",rates:[{name:"Skinless Chicken (1 KG)",price:200},{name:"With Skin Chicken (1 KG)",price:200},{name:"Liver Pakoda (1 KG)",price:320},{name:"Fish Pakoda (1 Plate)",price:50},{name:"Fried Chicken (1 KG)",price:300},{name:"Chicken Biryani (1 Plate)",price:150}],photos:["https://i.ibb.co/JjQbJ4JL/IMG-20261127-205222.jpg","https://i.ibb.co/C355wSkY/IMG-20261130-090254.jpg","https://i.ibb.co/MyNLx7FZ/IMG-20261127-204205.jpg","https://i.ibb.co/b5r9hFGN/IMG-20261130-092806.jpg","https://i.ibb.co/W4qRzzQM/IMG-20261130-103138.jpg"]};
-let data=JSON.parse(localStorage.getItem('mrchicken_v5'))||defaultData;
-if(!data.story) data.story=defaultData.story;
-if(!data.whatsapp) data.whatsapp="9100245130";
-function getWa(){let wa=data.whatsapp.replace(/\D/g,''); if(wa.length==10) wa='91'+wa; return wa;}
-function orderItem(n){let wa=getWa(); window.open(`https://wa.me/${wa}?text=${encodeURIComponent("Hi MR Chicken Center! Naku "+n+" Order Kavali")}`,'_blank');}
-function updateClock(){let now=new Date(); document.getElementById('liveClock').innerText=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); document.getElementById('liveDate').innerText=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
-function buildCalendar(){let now=new Date(); let y=now.getFullYear(), m=now.getMonth(); document.getElementById('calMonth').innerText=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'}); let first=new Date(y,m,1).getDay(); let days=new Date(y,m+1,0).getDate(); let heads=['Su','Mo','Tu','We','Th','Fr','Sa']; let html=heads.map(h=>`<div class="calHead">${h}</div>`).join(''); for(let i=0;i<first;i++) html+='<div></div>'; for(let d=1;d<=days;d++){ html+=`<div class="${d===now.getDate()?'today':''}">${d}</div>`;} document.getElementById('calendar').innerHTML=html;}
-function render(){document.getElementById('date').innerText=new Date().toLocaleDateString('en-IN'); document.getElementById('storyText').innerText=data.story; document.getElementById('ratesList').innerHTML=data.rates.map(r=>`<div class="rate-row" onclick="orderItem('${r.name.replace(/'/g,"")}')"><span>${r.name}</span><span>₹ ${r.price} ➡️ Order</span></div>`).join(''); document.getElementById('gallery').innerHTML=data.photos.map((p,i)=>`<img src="${p}" onclick="orderItem('Photo lo unna Item - ${i+1}')" onerror="this.style.display='none'">`).join(''); document.getElementById('count').innerText=data.photos.length; let wa=getWa(); document.getElementById('waBtn').href=`https://wa.me/${wa}?text=${encodeURIComponent("Hi MR Chicken Center! Naku Order Kavali")}`; document.getElementById('msgBtn').href=`https://wa.me/${wa}?text=${encodeURIComponent("Hi MR Chicken Center! Naku Meeku Message Pampali")}`; buildCalendar();}
-function renderAdmin(){document.getElementById('waNumber').value=data.whatsapp; document.getElementById('storyInput').value=data.story; document.getElementById('editRates').innerHTML=data.rates.map((r,i)=>`<div class="flex"><input id="rn${i}" value="${r.name}"><input id="rp${i}" type="number" value="${r.price}"><button class="smallBtn" onclick="delRate(${i})">❌</button></div>`).join(''); document.getElementById('editPhotos').innerHTML=data.photos.map((p,i)=>`<div class="flex"><input id="ph${i}" value="${p}"><button class="smallBtn" onclick="delPhoto(${i})">❌</button></div>`).join('');}
-function addRate(){data.rates.push({name:"Kotha Item",price:0}); renderAdmin();}
-function delRate(i){data.rates.splice(i,1); renderAdmin();}
-function addPhoto(){data.photos.push("https://i.ibb.co/JjQbJ4JL/IMG-20261127-205222.jpg"); renderAdmin(); alert("Kotha Photo Box Vachindhi!");}
-function delPhoto(i){data.photos.splice(i,1); renderAdmin();}
-function openAdmin(){let p=prompt("Password Enter Cheyyi:"); if(p=="1188991"){renderAdmin(); document.getElementById('adminPanel').style.display='block';} else alert("Wrong Password!");}
-function saveAll(){let nr=[]; for(let i=0;i<data.rates.length;i++){nr.push({name:document.getElementById('rn'+i).value,price:document.getElementById('rp'+i).value});} let np=[]; for(let i=0;i<data.photos.length;i++){let v=document.getElementById('ph'+i).value; if(v) np.push(v);} data={whatsapp:document.getElementById('waNumber').value.replace(/\D/g,''),story:document.getElementById('storyInput').value,rates:nr,photos:np}; localStorage.setItem('mrchicken_v5',JSON.stringify(data)); render(); alert("Saved Bro!");}
-let taps=0; document.getElementById('secretTitle').addEventListener('click',()=>{taps++; if(taps>=5){taps=0; openAdmin();} setTimeout(()=>taps=0,2000);});
-if(window.location.hash==='#admin'){setTimeout(openAdmin,500);}
-setInterval(updateClock,1000); updateClock(); render();
+let defaultData={whatsapp:"9100245130",poster:"https://i.ibb.co/JjQbJ4JL/IMG-20261127-205222.jpg",offer:"🔥 Today Offer: 1 KG Ki 100gm Free!",location:"https://maps.app.goo.gl/",rates:[{name:"Skinless Chicken (1 KG)",price:200},{name:"With Skin Chicken (1 KG)",price:200},{name:"Liver Pakoda (1 KG)",price:320},{name:"Fish Pakoda (1 Plate)",price:50},{name:"Fried Chicken (1 KG)",price:300},{name:"Chicken Biryani (1 Plate)",price:150}],photos:[{img:"https://i.ibb.co/JjQbJ4JL/IMG-20261127-205222.jpg",item:"Skinless Chicken (1 KG)"},{img:"https://i.ibb.co/C355wSkY/IMG-20261130-090254.jpg",item:"With Skin Chicken (1 KG)"},{img:"https://i.ibb.co/MyNLx7FZ/IMG-20261127-204205.jpg",item:"Chicken Biryani (1 Plate)"}]};
+let data=JSON.parse(JSON.stringify(defaultData));
+function render(){document.getElementById('date').innerText=new Date().toLocaleDateString('en-GB');document.getElementById('posterImg').src=data.poster;document.getElementById('offerText').innerText=data.offer;document.getElementById('headPhone').innerText='📞 '+data.whatsapp;document.getElementById('waBtn').href='https://wa.me/91'+data.whatsapp+'?text='+encodeURIComponent('Hi MR Chicken Center! Naku Order Kavali');document.getElementById('callBtn').href='tel:'+data.whatsapp;document.getElementById('mapBtn').href=data.location;document.getElementById('ratesList').innerHTML=data.rates.map(r=>`<div class="rate-row" onclick="orderItem('${r.name}')"><span>${r.name}</span><span>₹${r.price}</span></div>`).join('');document.getElementById('gallery').innerHTML=data.photos.map(p=>`<div class="gallery-item" onclick="orderItem('${p.item}')"><img src="${p.img}"><div class="gallery-label">${p.item} - Order Cheyyi 👆</div></div>`).join('');document.getElementById('count').innerText=data.photos.length;}
+function orderItem(n){window.open('https://wa.me/91'+data.whatsapp+'?text='+encodeURIComponent('Hi! Naku '+n+' Kavali'),' _blank');}
+let c=0;document.getElementById('secretTitle').onclick=()=>{c++;if(c>=5){let p=prompt('Admin Password:');if(p==='mr1234'){openAdmin()}else{alert('Wrong Password')}c=0;}};
+function openAdmin(){document.getElementById('adminPanel').style.display='block';document.getElementById('posterInput').value=data.poster;document.getElementById('offerInput').value=data.offer;document.getElementById('waNumber').value=data.whatsapp;document.getElementById('locInput').value=data.location;drawEdit();}
+function drawEdit(){document.getElementById('editRates').innerHTML=data.rates.map((r,i)=>`<div class="flex"><input value="${r.name}" oninput="data.rates[${i}].name=this.value"><input type="number" value="${r.price}" oninput="data.rates[${i}].price=this.value"><button class="smallBtn" onclick="data.rates.splice(${i},1);drawEdit()">X</button></div>`).join('');document.getElementById('editPhotos').innerHTML=data.photos.map((p,i)=>`<div><div class="flex"><input value="${p.img}" oninput="data.photos[${i}].img=this.value"><button class="smallBtn" onclick="data.photos.splice(${i},1);drawEdit()">X</button></div><input placeholder="Item Peru - Ex: Skinless Chicken" value="${p.item}" oninput="data.photos[${i}].item=this.value"></div>`).join('');}
+function addRate(){data.rates.push({name:"Kotha Item",price:100});drawEdit();}
+function addPhoto(){data.photos.push({img:"https://",item:"Kotha Item"});drawEdit();}
+function saveAll(){data.poster=document.getElementById('posterInput').value;data.offer=document.getElementById('offerInput').value;data.whatsapp=document.getElementById('waNumber').value;data.location=document.getElementById('locInput').value;render();alert('Preview Update Ayindhi! Ippudu Download Button Noku!');}
+function downloadFile(){saveAll();let html=document.documentElement.outerHTML;let newHtml=html.replace(/let defaultData=.*?;/s,'let defaultData='+JSON.stringify(data)+';');let blob=new Blob([newHtml],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();alert('File Download Ayindhi! Daanini Vercel lo Upload Chey!');}
+render();
 </script>
 </body>
-</html>
