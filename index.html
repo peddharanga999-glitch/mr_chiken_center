@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -59,7 +58,7 @@ let defaultData={whatsapp:"9100245130",poster:"https://i.ibb.co/JjQbJ4JL/IMG-202
 let data=JSON.parse(JSON.stringify(defaultData));
 function render(){document.getElementById('date').innerText=new Date().toLocaleDateString('en-GB');document.getElementById('posterImg').src=data.poster;document.getElementById('offerText').innerText=data.offer;document.getElementById('headPhone').innerText='📞 '+data.whatsapp;document.getElementById('waBtn').href='https://wa.me/91'+data.whatsapp+'?text='+encodeURIComponent('Hi MR Chicken Center! Naku Order Kavali');document.getElementById('callBtn').href='tel:'+data.whatsapp;document.getElementById('mapBtn').href=data.location;document.getElementById('ratesList').innerHTML=data.rates.map(r=>`<div class="rate-row" onclick="orderItem('${r.name}')"><span>${r.name}</span><span>₹${r.price}</span></div>`).join('');document.getElementById('gallery').innerHTML=data.photos.map(p=>`<div class="gallery-item" onclick="orderItem('${p.item}')"><img src="${p.img}"><div class="gallery-label">${p.item} - Order Cheyyi 👆</div></div>`).join('');document.getElementById('count').innerText=data.photos.length;}
 function orderItem(n){window.open('https://wa.me/91'+data.whatsapp+'?text='+encodeURIComponent('Hi! Naku '+n+' Kavali'),' _blank');}
-let c=0;document.getElementById('secretTitle').onclick=()=>{c++;if(c>=5){let p=prompt('Admin Password:');if(p==='mr1234'){openAdmin()}else{alert('Wrong Password')}c=0;}};
+let c=0;document.getElementById('secretTitle').onclick=()=>{c++;if(c>=5){let p=prompt('Admin Password:');if(p==='1188991RR'){openAdmin()}else{alert('Wrong Password')}c=0;}};
 function openAdmin(){document.getElementById('adminPanel').style.display='block';document.getElementById('posterInput').value=data.poster;document.getElementById('offerInput').value=data.offer;document.getElementById('waNumber').value=data.whatsapp;document.getElementById('locInput').value=data.location;drawEdit();}
 function drawEdit(){document.getElementById('editRates').innerHTML=data.rates.map((r,i)=>`<div class="flex"><input value="${r.name}" oninput="data.rates[${i}].name=this.value"><input type="number" value="${r.price}" oninput="data.rates[${i}].price=this.value"><button class="smallBtn" onclick="data.rates.splice(${i},1);drawEdit()">X</button></div>`).join('');document.getElementById('editPhotos').innerHTML=data.photos.map((p,i)=>`<div><div class="flex"><input value="${p.img}" oninput="data.photos[${i}].img=this.value"><button class="smallBtn" onclick="data.photos.splice(${i},1);drawEdit()">X</button></div><input placeholder="Item Peru - Ex: Skinless Chicken" value="${p.item}" oninput="data.photos[${i}].item=this.value"></div>`).join('');}
 function addRate(){data.rates.push({name:"Kotha Item",price:100});drawEdit();}
@@ -69,3 +68,4 @@ function downloadFile(){saveAll();let html=document.documentElement.outerHTML;le
 render();
 </script>
 </body>
+</html>
