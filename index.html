@@ -31,5 +31,4 @@ render();let viewRef=ref(db,'stats/views');
 onValue(viewRef,(s)=>{let v=s.val()||0;document.getElementById('viewCount').innerText=v;set(viewRef,v+1);},{onlyOnce:true});
 let orderRef=ref(db,'stats/orders');
 onValue(orderRef,(s)=>{document.getElementById('orderCount').innerText=s.val()||0;});
-window.pickPhoto=function(el,i){var r=new FileReader();r.onload=function(e){document.getElementById('img'+i).value=e.target.result;};r.readAsDataURL(el.files[0]);}setInterval(function(){var e=document.getElementById('itemsEdit');if(!e)return;e.querySelectorAll('div').forEach(function(d){if(d.querySelector('input[type=file]'))return;var ins=d.querySelectorAll('input');if(ins.length>=4){var f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=function(ev){var r=new FileReader();r.onload=function(a){ins[3].value=a.target.result;};r.readAsDataURL(ev.target.files[0]);};d.appendChild(f);}});},1000);/script></body></html>
                   
