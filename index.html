@@ -20,7 +20,7 @@ let data={offer:"🔥 Today Offer: 1 KG Ki 100gm Free!",wa:"919100245130",loc:"h
 {name:"Biryani",price:150,unit:"1 Plate",img:"https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800"}]};
 function render(){document.getElementById('offerText').innerText=data.offer;document.getElementById('waLink').href="https://wa.me/91"+data.wa;document.getElementById('locLink').href=data.loc;let h=`<div class="card" style="grid-column:1/3"><img src="${data.poster}" style="height:200px"><h3>MR Chicken Center - Fresh Today</h3></div>`;data.items.forEach((it,i)=>{h+=`<div class="card"><img src="${it.img}"><h3>${it.name}</h3><div class="price">₹${it.price} / ${it.unit}</div><button onclick="order(${i})">Order Cheyyi</button></div>`});document.getElementById('grid').innerHTML=h;}
 window.order=function(i){let it=data.items[i];window.open(`https://wa.me/91${data.wa}?text=${encodeURIComponent("Hi! "+it.name+" - "+it.price+" / "+it.unit+" - Order Cheyali")}`,'_blank')};
-onValue(dbRef,(snap)=>{if(snap.exists()){data=snap.val();}else{set(dbRef,data);}render();});let oref=ref(db,'stats/orders');onValue(oref,(s)=>{set(oref,(s.val()||0)+1);},{onlyOnce:true});
+onValue(dbRef,(snap)=>{if(snap.exists()){data=snap.val();}else{set(dbRef,data);}render();});
 let c=0;document.getElementById('title').onclick=()=>{c++;if(c>=5){c=0;let p=prompt("Admin Password:");if(p==='118899RR'){openAdmin();}else if(p){alert("Wrong Password!");}}};
 function openAdmin(){document.getElementById('admin').style.display='block';document.getElementById('aOffer').value=data.offer;document.getElementById('aWa').value=data.wa;document.getElementById('aLoc').value=data.loc;document.getElementById('aPoster').value=data.poster;drawEdit();window.scrollTo(0,document.body.scrollHeight);}
 function drawEdit(){let h='';data.items.forEach((it,i)=>{h+=`<div class="itemEdit">Item ${i+1}<input id="n${i}" value="${it.name}"><input id="p${i}" type="number" value="${it.price}"><input id="u${i}" value="${it.unit}"><input id="im${i}" value="${it.img}"><button onclick="delItem(${i})" style="background:red;color:#fff">Delete</button></div>`});document.getElementById('itemsEdit').innerHTML=h;}
@@ -31,4 +31,4 @@ render();let viewRef=ref(db,'stats/views');
 onValue(viewRef,(s)=>{let v=s.val()||0;document.getElementById('viewCount').innerText=v;set(viewRef,v+1);},{onlyOnce:true});
 let orderRef=ref(db,'stats/orders');
 onValue(orderRef,(s)=>{document.getElementById('orderCount').innerText=s.val()||0;});
-                  
+</script></body></html>
