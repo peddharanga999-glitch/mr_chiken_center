@@ -31,4 +31,4 @@ render();let viewRef=ref(db,'stats/views');
 onValue(viewRef,(s)=>{let v=s.val()||0;document.getElementById('viewCount').innerText=v;set(viewRef,v+1);},{onlyOnce:true});
 let orderRef=ref(db,'stats/orders');
 onValue(orderRef,(s)=>{document.getElementById('orderCount').innerText=s.val()||0;});
-</script></body></html>
+</script></body></html>window.pickPhoto=function(el,i){var r=new FileReader();r.onload=function(e){document.getElementById('img'+i).value=e.target.result;};r.readAsDataURL(el.files[0]);}
