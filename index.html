@@ -5,23 +5,23 @@
 <div class="offer" id="offerText">🔥 Today Offer: 1 KG Ki 100gm Free!</div>
 <div class="grid" id="grid"></div><div style="display:flex;gap:10px;padding:10px;text-align:center"><div style="flex:1;background:#fff;padding:12px;border-radius:12px">👀 Chusinaru<br><b id="viewCount">0</b></div><div style="flex:1;background:#fff;padding:12px;border-radius:12px">🛒 Orders<br><b id="orderCount">0</b></div></div>
 <div style="text-align:center;padding:10px"><a id="waLink" href="https://wa.me/9100245130"><button>WhatsApp Order - 9100245130</button></a><br><a id="locLink" href="https://maps.app.goo.gl/placeholder" target="_blank"><button style="background:#ff6b00;color:#fff">📍 Location</button></a><p id="status" style="color:green"></p></div>
-<div id="admin"><h2>Admin Panel</h2><label>Offer</label><textarea id="aOffer"></textarea><label>WhatsApp Number</label><input id="aWa"><label>Location Link</label><input id="aLoc"><label>Poster Image Link</label><input id="aPoster"><input type="file" id="posterPick" accept="image/*"><h3>Items</h3><div id="itemsEdit"></div><button onclick="addItem()">+ Add Item</button><br><button onclick="saveAll()" style="background:#ff6b00;color:#fff;padding:12px 25px">💾 SAVE - Andhariki Update Avuthadhi</button><p>Save nokkithe ventane customer ki kotha rate kanipisthadhi!</p></div>
+<div id="admin"><h2>Admin Panel</h2><label>Offer</label><textarea id="aOffer"></textarea><label>WhatsApp Number</label><input id="aWa"><label>Location Link</label><input id="aLoc"><label>Poster Image Link</label><input id="aPoster"><input type="file" id="posterPick" accept="image/*" onchange="let f=this.files[0];let r=new FileReader();r.onload=e=>{document.getElementById('aPoster').value=e.target.result};r.readAsDataURL(f)"><h3>Items</h3><div id="itemsEdit"></div><button onclick="addItem()">+ Add Item</button><br><button onclick="saveAll()" style="background:#ff6b00;color:#fff;padding:12px 25px">💾 SAVE - Andhariki Update Avuthadhi</button><p>Save nokkithe ventane customer ki kotha rate kanipisthadhi!</p></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getDatabase,ref,onValue,set} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 const firebaseConfig={apiKey:"AIzaSyCreyIQunQUXUYPV-K_Km6ib4Vp-G2Nu5s",authDomain:"mr-chiken-center.firebaseapp.com",projectId:"mr-chiken-center",storageBucket:"mr-chiken-center.firebasestorage.app",messagingSenderId:"152869713953",appId:"1:152869713953:web:4691b7c8787c04b33a4b60",databaseURL:"https://mr-chiken-center-default-rtdb.firebaseio.com"};
 const app=initializeApp(firebaseConfig);const db=getDatabase(app);const dbRef=ref(db,'shop');
-let data={offer:"🔥 Today Offer: 1 KG Ki 100gm Free!",wa:"919100245130",loc:"https://maps.app.goo.gl/placeholder",poster:"",items:[
-{name:"Skinless Chicken",price:200,unit:"1 KG",img:""},
-{name:"With Skin Chicken",price:200,unit:"1 KG",img:""},
-{name:"Liver Pakoda",price:320,unit:"1 KG",img:""},
-{name:"Fish Pakoda",price:50,unit:"1 Plate",img:""},
-{name:"Fried Chicken",price:300,unit:"1 KG",img:""},
-{name:"Biryani",price:150,unit:"1 Plate",img:""}]};
+let data={offer:"🔥 Today Offer: 1 KG Ki 100gm Free!",wa:"919100245130",loc:"https://maps.app.goo.gl/placeholder",poster:,items:[
+{name:"Skinless Chicken",price:200,unit:
+{name:"With Skin Chicken",price:200,unit:,
+{name:"Liver Pakoda",price:320,unit:"
+{name:"Fish Pakoda",price:50,unit:"
+{name:"Fried Chicken",price:300,unit:
+{name:"Biryani",price:150,unit:
 function render(){document.getElementById('offerText').innerText=data.offer;document.getElementById('waLink').href="https://wa.me/91"+data.wa;document.getElementById('locLink').href=data.loc;let h=`<div class="card" style="grid-column:1/3"><img src="${data.poster}" style="height:200px"><h3>MR Chicken Center - Fresh Today</h3></div>`;data.items.forEach((it,i)=>{h+=`<div class="card"><img src="${it.img}"><h3>${it.name}</h3><div class="price">₹${it.price} / ${it.unit}</div><button onclick="order(${i})">Order Cheyyi</button></div>`});document.getElementById('grid').innerHTML=h;}
 window.order=function(i){let it=data.items[i];window.open(`https://wa.me/91${data.wa}?text=${encodeURIComponent("Hi! "+it.name+" - "+it.price+" / "+it.unit+" - Order Cheyali")}`,'_blank')};
-onValue(dbRef,(snap)=>{if(snap.exists()){data=snap.val();
-if(location.search.includes('admin'))setTimeout(openAdmin,1000);let c=0;let c=0;document.getElementById('title').onclick=()=>{c++;if(c>=5){c=0;let p=prompt("Admin Password:");if(p==='118899RR'){openAdmin();}else if(p){alert("Wrong Password!");}}};
+onValue(dbRef,(snap)=>{if(snap.exists()){data=snap.val();}else{set(dbRef,data);}render();});
+let c=0;document.getElementById('title').onclick=()=>{c++;if(c>=5){c=0;let p=prompt("Admin Password:");if(p==='118899RR'){openAdmin();}else if(p){alert("Wrong Password!");}}};
 function openAdmin(){document.getElementById('admin').style.display='block';document.getElementById('aOffer').value=data.offer;document.getElementById('aWa').value=data.wa;document.getElementById('aLoc').value=data.loc;document.getElementById('aPoster').value=data.poster;drawEdit();window.scrollTo(0,document.body.scrollHeight);}
 function drawEdit(){let h='';data.items.forEach((it,i)=>{h+=`<div class="itemEdit">Item ${i+1}<input id="n${i}" value="${it.name}"><input id="p${i}" type="number" value="${it.price}"><input id="u${i}" value="${it.unit}"><input id="im${i}" value="${it.img}"><input type="file" accept="image/*" onchange="let f=this.files[0];let r=new FileReader();r.onload=e=>{document.getElementById('im${i}').value=e.target.result};r.readAsDataURL(f)"><button onclick="delItem(${i})" style="background:red;color:#fff">Delete</button></div>`});document.getElementById('itemsEdit').innerHTML=h;}
 window.addItem=function(){data.items.push({name:"New Item",price:100,unit:"1 KG",img:data.poster});drawEdit();};
