@@ -15,6 +15,22 @@
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getDatabase,ref,onValue,set} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js"; import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+  import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+const storage = getStorage(app);
+document.getElementById('videoUpload').addEventListener('change', async function(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  alert('Upload Avuthundhi Bro... Aagu');
+  let stRef = sRef(storage, 'videos/main_video.mp4');
+  await uploadBytes(stRef, file);
+  let url = await getDownloadURL(stRef);
+  await set(ref(db, 'main_video'), { url: url });
+  document.getElementById('myVideo').src = url;
+  alert('Ayipoyindhi Bro!');
+});
+onValue(ref(db, 'main_video'), (snap)=>{
+  if(snap.exists()){ document.getElementById('myVideo').src = snap.val().url; }
+});
 const firebaseConfig={apiKey:"AIzaSyCreyIQunQUXUYPV-K_Km6ib4Vp-G2Nu5s",authDomain:"mr-chiken-center.firebaseapp.com",projectId:"mr-chiken-center",storageBucket:"mr-chiken-center.firebasestorage.app",messagingSenderId:"152869713953",appId:"1:152869713953:web:4691b7c8787c04b33a4b60",databaseURL:"https://mr-chiken-center-default-rtdb.firebaseio.com"};
 const app=initializeApp(firebaseConfig);const db=getDatabase(app);const dbRef=ref(db,'shop');
 let data={offer:"🔥 Today Offer: 1 KG Ki 100gm Free!",wa:"919100245130",loc:"https://maps.app.goo.gl/placeholder",poster:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800",items:[
